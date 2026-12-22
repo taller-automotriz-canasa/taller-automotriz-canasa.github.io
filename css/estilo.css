@@ -8,7 +8,7 @@
   --gris:#C2C2BE;           /* texto secundario */
   --linea:#3D3D3B;
   --amarillo:#FFC524;       /* botones y nombre del taller */
-  --rojo:#C4241A;           /* grúa roja: garantía, sombra del letrero, urgencias */
+  --rojo:#C4241A;           /* grúa roja: franja, sombra del letrero, urgencias */
   --rojo-vivo:#FF5A4A;      /* rojo para letras sobre negro */
   --azul:#062850;           /* grúa azul: contacto */
   --tinta:#16130A;          /* texto sobre amarillo */
@@ -146,10 +146,10 @@ h3{font-size:1.9rem;font-weight:700;line-height:1.05}
 .pasos li{counter-increment:p;border-top:1px solid var(--linea);padding-top:20px}
 .pasos li::before{content:counter(p);display:block;font-family:var(--titulos);font-weight:900;font-size:5rem;line-height:.8;color:var(--rojo-vivo);margin-bottom:12px}
 .pasos p{margin-top:8px;font-size:1.08rem}
-.garantia{display:flex;align-items:center;justify-content:space-between;gap:32px;margin:72px calc(-1*var(--lado)) -88px;padding:44px var(--lado);background:var(--rojo);color:#fff}
-.garantia h3{font-size:3.2rem}
-.garantia p{margin-top:6px;max-width:58ch}
-.garantia .btn{flex:none}
+.aviso{display:flex;align-items:center;justify-content:space-between;gap:32px;margin:72px calc(-1*var(--lado)) -88px;padding:44px var(--lado);background:var(--rojo);color:#fff}
+.aviso h3{font-size:3.2rem}
+.aviso p{margin-top:6px;max-width:58ch}
+.aviso .btn{flex:none}
 
 /* el taller */
 .taller{background:var(--piso)}
@@ -274,8 +274,8 @@ textarea{min-height:104px;resize:vertical}
   .pasos{grid-template-columns:1fr;gap:0;margin-top:32px}
   .pasos li{display:grid;grid-template-columns:60px 1fr;column-gap:8px;border-top:1px solid var(--linea);padding:20px 0}
   .pasos li::before{grid-row:span 2;margin:0}
-  .garantia,.opiniones-vacio{flex-direction:column;align-items:stretch;gap:22px}
-  .garantia{margin:36px calc(-1*var(--lado)) -60px;padding:40px var(--lado)}
+  .aviso,.opiniones-vacio{flex-direction:column;align-items:stretch;gap:22px}
+  .aviso{margin:36px calc(-1*var(--lado)) -60px;padding:40px var(--lado)}
   .fotos{grid-template-columns:1fr 1fr;margin-top:32px}
   .fotos figure:nth-child(1){grid-row:auto}
   .fotos figure:nth-child(1) button{aspect-ratio:4/3;flex:none}
