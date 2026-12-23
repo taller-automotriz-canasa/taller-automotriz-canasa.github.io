@@ -1,8 +1,8 @@
-/* Taller Automotriz Canasa
+/* Taller Automotriz Canaza
    ------------------------------------------------------------
    PARA EDITAR
    1. WHATSAPP: número con código de país, sin + ni espacios.
-   2. HORARIO: hora de apertura y cierre de cada día.
+   2. HORARIO: hora de apertura y cierre de cada día (8.5 = 8:30).
    3. UBICACION: las coordenadas del taller, por ejemplo
       "-17.9700,-67.1100". En Google Maps, deja presionado el dedo
       sobre el taller y cópialas. Con eso aparecen el mapa y la ruta.
@@ -13,7 +13,7 @@
 const WHATSAPP = "59167937042";
 
 /* 0 = domingo, 1 = lunes … 6 = sábado. null = cerrado */
-const HORARIO = { 0:null, 1:[8,15], 2:[8,15], 3:[8,15], 4:[8,15], 5:[8,15], 6:[8,13] };
+const HORARIO = { 0:null, 1:[8,18], 2:[8,18], 3:[8,18], 4:[8,18], 5:[8,18], 6:[8.5,15] };
 
 const UBICACION = "";
 
@@ -44,13 +44,14 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.class
 {
   const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
   const bo = new Date(Date.now() - 4*3600e3), dia = bo.getUTCDay(), hora = bo.getUTCHours() + bo.getUTCMinutes()/60;
+  const reloj = n => `${Math.floor(n)}:${n % 1 ? "30" : "00"}`;
   const h = HORARIO[dia];
   if (h && hora < h[1]){
-    $("hoy").textContent = `Hoy ${DIAS[dia]} de ${h[0]}:00 a ${h[1]}:00`;
+    $("hoy").textContent = `Hoy ${DIAS[dia]} de ${reloj(h[0])} a ${reloj(h[1])}`;
   } else {
     let n = 1; while (n < 7 && !HORARIO[(dia + n) % 7]) n++;
     const sig = (dia + n) % 7;
-    $("hoy").textContent = `Abrimos ${n === 1 ? "mañana" : "el"} ${DIAS[sig]} a las ${HORARIO[sig][0]}:00`;
+    $("hoy").textContent = `Abrimos ${n === 1 ? "mañana" : "el"} ${DIAS[sig]} a las ${reloj(HORARIO[sig][0])}`;
   }
 }
 
